@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Native helper (build it with `npm run build:winrect`)
+electron/win_rect.exe
+
+# Runtime artifacts
+logs/
+*.log
+island.log
+
+# Local scratch: reference sources, dev scripts, screenshots
+_ref/
+_dev/
+/_*
+/*.png
+
+# OS
+Thumbs.db
+.DS_Store

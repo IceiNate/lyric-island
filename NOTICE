@@ -1,0 +1,40 @@
+lyric-island
+Copyright (C) 2026 IceiNate
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+
+---
+
+Third-party components and prior art
+------------------------------------
+
+lyric-kit (https://github.com/SPlayer-Dev/lyric-kit)
+  Licensed under AGPL-3.0. Used as a runtime dependency for parsing and
+  rendering word-by-word (karaoke) timed lyrics. Because this project links
+  against it, lyric-island is distributed under AGPL-3.0 as well.
+
+SPlayer / SPlayer-Next (https://github.com/SPlayer-Dev/SPlayer)
+  Licensed under AGPL-3.0. The window geometry, snapping and hover-expansion
+  behaviour of the island is modelled on the dynamic island implemented in
+  SPlayer-Next (src/windows/dynamicIsland). No source file was copied verbatim;
+  the behaviour was reimplemented in this project's own code.
+
+Windows media integration
+  Track metadata and playback state come from the system media session (SMTC)
+  through a PowerShell/WinRT helper. Transport control is issued through the
+  same API. No player-specific database or private API is read.
+
+Lyrics
+  Synced lyrics are fetched at runtime from public Kugou and LRCLIB endpoints
+  and cached locally. Lyric text remains the property of its respective owners;
+  this project only stores and displays it.
