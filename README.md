@@ -6,6 +6,8 @@ A **dynamic island for Windows** that sits at the top of your screen and shows w
 
 Most "dynamic island" clones are welded to one player, read its private database, or only work while that player is focused. This one talks to the **Windows system media session** (SMTC), so it follows whatever is currently playing: foobar2000, Spotify, PotPlayer, VLC, a browser tab, a Tauri or Electron player — anything that reports to Windows.
 
+It began as the dynamic island of **NeriPlayer**, a local Windows music player, and shipped bundled with it. It no longer needs it — see [Relationship to NeriPlayer](#relationship-to-neriplayer) for what is left of that origin (all optional, all off by default).
+
 ## Features
 
 - **Player-agnostic.** Metadata and playback state come from SMTC. No player database, no per-player plugin.
@@ -130,6 +132,21 @@ Check `island.log` next to the app. If the poller prints `no-session`, Windows s
 
 **The helper `.ps1` files break after I edit them.**
 Windows PowerShell 5.1 decodes BOM-less files as the system ANSI codepage. Keep the helpers ASCII-only, or save them as UTF-8 **with** BOM. A stray byte can silently swallow the next line.
+
+## Relationship to NeriPlayer
+
+lyric-island started life as the dynamic island of **NeriPlayer**, a local Windows music player, and was shipped inside it: one shortcut, one lifecycle, the island starting the player and injecting a toggle into its title bar.
+
+That coupling is gone. Metadata comes from the system media session, lyrics are fetched independently, and the island runs on its own with no player installed. What survives is a set of optional hooks, all disabled unless you configure them:
+
+| Hook | Env | What it does |
+|---|---|---|
+| Dock to a window | `ISLAND_DOCK_EXE` | Pins the pill under a host window's title bar instead of the screen edge |
+| Title-bar toggle | `ISLAND_INJECT_PLAYER=1`, `ISLAND_CDP_PORT` | Injects a small on/off switch into a Chromium/WebView2 host over the DevTools protocol (`electron/bridge.js`, `electron/page-switch.js`) |
+| "Start player" menu item | `ISLAND_PLAYER_EXE` | Adds a right-click entry that launches your player |
+| Shared lifecycle | `ISLAND_FOLLOW_PLAYER=1` | Ties the island's lifetime to the host player's |
+
+These are generic: any host window you can name by exe, and any Chromium host that exposes a CDP port, will do. NeriPlayer itself is not published — it is the player this was originally written for, and the reason the hooks exist.
 
 ## Credits
 
